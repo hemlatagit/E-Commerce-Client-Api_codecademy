@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: pern-ecommerce-api
+    env: node
+    buildCommand: npm install && node setupDatabase.js
+    startCommand: node index.js
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pern-db
+          property: connectionString
+
+  - type: web
+    name: pern-ecommerce-client
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishDir: build
